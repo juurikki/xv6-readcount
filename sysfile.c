@@ -66,9 +66,12 @@ sys_dup(void)
   return fd;
 }
 
+static int readcount = 0; // incremented every time sys_read is called (valid call or not)
+
 int
 sys_read(void)
 {
+  readcount += 1;
   struct file *f;
   int n;
   char *p;
@@ -76,6 +79,12 @@ sys_read(void)
   if(argfd(0, 0, &f) < 0 || argint(2, &n) < 0 || argptr(1, &p, n) < 0)
     return -1;
   return fileread(f, p, n);
+}
+
+int
+sys_getreadcount(void)
+{
+  return readcount;
 }
 
 int
