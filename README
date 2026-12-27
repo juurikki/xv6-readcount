@@ -1,3 +1,10 @@
+xv6 operating system modified for a mini-project for the LUT course
+CT30A3370 Käyttöjärjestelmät ja systeemiohjelmointi. A system call 
+`getreadcount` has been added that returns the number of times that 
+the system call `read` has been called by any process. 
+
+-----------------------------------------------------------------------
+
 NOTE: we have stopped maintaining the x86 version of xv6, and switched
 our efforts to the RISC-V version
 (https://github.com/mit-pdos/xv6-riscv.git)
